@@ -1539,7 +1539,7 @@
   },
   {
     "slug": "lattafa-lattaffa-asad-zanzibar",
-    "name": "Lattaffa Asad Zanzibar",
+    "name": "Asad Zanzibar",
     "brand": "Lattafa",
     "category": "Árabes",
     "price": 81000,
@@ -1557,7 +1557,7 @@
   },
   {
     "slug": "lattafa-lattaffa-kit-asad-asad-zanzibar",
-    "name": "Lattaffa Kit Asad & Asad Zanzibar",
+    "name": "Kit Asad & Asad Zanzibar",
     "brand": "Lattafa",
     "category": "Árabes",
     "price": 138000,
@@ -1581,7 +1581,7 @@
     "price": 123500,
     "consultar": true,
     "stock": "Por encargo",
-    "size": "100ml",
+    "size": "5x5ml",
     "gender": "Unisex",
     "usageTags": [
       "Uso nocturno"
@@ -1665,7 +1665,7 @@
   },
   {
     "slug": "lattafa-lyam-blue-shinne-lataffa",
-    "name": "Lyam Blue Shinne Lataffa",
+    "name": "Lyam Blue Shinne",
     "brand": "Lattafa",
     "category": "Árabes",
     "price": 111000,
@@ -1737,7 +1737,7 @@
   },
   {
     "slug": "lattafa-lataffa-musamam",
-    "name": "Lataffa Musamam",
+    "name": "Musamam",
     "brand": "Lattafa",
     "category": "Árabes",
     "price": 92500,
@@ -1829,7 +1829,7 @@
   },
   {
     "slug": "lattafa-lataffa-al-qiam-gold",
-    "name": "Lataffa Al Qiam Gold",
+    "name": "Al Qiam Gold",
     "brand": "Lattafa",
     "category": "Árabes",
     "price": 106500,
@@ -1847,7 +1847,7 @@
   },
   {
     "slug": "lattafa-lataffa-al-qiam-silver",
-    "name": "Lataffa Al Qiam Silver",
+    "name": "Al Qiam Silver",
     "brand": "Lattafa",
     "category": "Árabes",
     "price": 101500,
@@ -1883,7 +1883,7 @@
   },
   {
     "slug": "lattafa-lataffa-ajwaa-pride",
-    "name": "Lataffa Ajwaa Pride",
+    "name": "Ajwaa Pride",
     "brand": "Lattafa",
     "category": "Árabes",
     "price": 99500,
@@ -1959,7 +1959,7 @@
   },
   {
     "slug": "lattafa-lataffa-art-of-nature-i",
-    "name": "Lataffa Art Of Nature I",
+    "name": "Art Of Nature I",
     "brand": "Lattafa",
     "category": "Árabes",
     "price": 115500,
@@ -1977,7 +1977,7 @@
   },
   {
     "slug": "lattafa-lataffa-art-of-nature-ii-1oo-ml",
-    "name": "Lataffa Art Of Nature II 1oo Ml",
+    "name": "Art Of Nature II",
     "brand": "Lattafa",
     "category": "Árabes",
     "price": 115500,
@@ -2068,7 +2068,7 @@
   },
   {
     "slug": "lattafa-lataffa-ansaam-silver",
-    "name": "Lataffa Ansaam Silver",
+    "name": "Ansaam Silver",
     "brand": "Lattafa",
     "category": "Árabes",
     "price": 101500,
@@ -2086,7 +2086,7 @@
   },
   {
     "slug": "lattafa-lataffa-emeer",
-    "name": "Lataffa Emeer",
+    "name": "Emeer",
     "brand": "Lattafa",
     "category": "Árabes",
     "price": 123500,
@@ -2122,7 +2122,7 @@
   },
   {
     "slug": "lattafa-lataffa-fakhar-platinum",
-    "name": "Lataffa Fakhar Platinum",
+    "name": "Fakhar Platinum",
     "brand": "Lattafa",
     "category": "Árabes",
     "price": 81000,
@@ -2232,7 +2232,7 @@
   },
   {
     "slug": "lattafa-lataffa-ajayeb-dubainegro",
-    "name": "Lataffa Ajayeb Dubainegro",
+    "name": "Ajayeb Dubai Negro",
     "brand": "Lattafa",
     "category": "Árabes",
     "price": 83000,
@@ -2251,7 +2251,7 @@
   },
   {
     "slug": "lattafa-lataffa-ajayeb-dubai",
-    "name": "Lataffa Ajayeb Dubai",
+    "name": "Ajayeb Dubai",
     "brand": "Lattafa",
     "category": "Árabes",
     "price": 78500,
@@ -2414,7 +2414,7 @@
   },
   {
     "slug": "lattafa-lataffa-velvet-oud",
-    "name": "Lataffa Velvet Oud",
+    "name": "Velvet Oud",
     "brand": "Lattafa",
     "category": "Árabes",
     "price": 83000,
@@ -2599,7 +2599,7 @@
   },
   {
     "slug": "lattafa-lataffa-qimmah-for-men-negro",
-    "name": "Lataffa Qimmah For Men Negro",
+    "name": "Qimmah For Men Negro",
     "brand": "Lattafa",
     "category": "Árabes",
     "price": 59500,
@@ -2623,7 +2623,7 @@
     "price": 248000,
     "consultar": false,
     "stock": "Por encargo",
-    "size": "100ml",
+    "size": "10x5ml",
     "gender": "Unisex",
     "usageTags": [
       "Uso nocturno"
