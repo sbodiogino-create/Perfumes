@@ -17,10 +17,11 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://pulso-perfumes.vercel.app"),
   title: "PULSO — Perfumes",
   description:
-    "PULSO. Fragancias urbanas de autor. Sentí tu pulso. Envíos a todo Argentina.",
-  keywords: ["perfumes", "fragancias", "PULSO", "perfumería nicho Argentina"],
+    "Perfumes árabes, de diseñador y de nicho a los mejores precios. Sentí tu pulso. Envíos a todo Argentina.",
+  keywords: ["perfumes", "fragancias árabes", "perfumes de nicho", "PULSO", "perfumería Argentina"],
 };
 
 export default function RootLayout({

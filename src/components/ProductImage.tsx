@@ -32,6 +32,7 @@ export default function ProductImage({
         src={product.image}
         alt={`Foto de ${product.name}`}
         className="h-full w-full object-contain"
+        loading="lazy"
         onError={() => setFailed(true)}
       />
     </div>
