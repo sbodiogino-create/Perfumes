@@ -55,7 +55,7 @@ export const useCartStore = create<CartState>()(
 export function cartTotal(items: CartItem[]): number {
   return items.reduce((total, item) => {
     const product = products.find((p) => p.slug === item.slug);
-    if (!product) return total;
+    if (!product || product.price === null) return total;
     return total + product.price * item.quantity;
   }, 0);
 }

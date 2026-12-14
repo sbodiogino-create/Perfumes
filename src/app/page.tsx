@@ -36,7 +36,7 @@ export default function Home() {
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
                 href="/tienda"
-                className="rounded-full bg-lime px-7 py-3 font-display text-sm font-bold text-ink transition hover:bg-violet-soft"
+                className="rounded-full bg-lime px-7 py-3 font-display text-sm font-bold text-ink-dark transition hover:bg-violet-soft"
               >
                 Ver la tienda
               </Link>
@@ -98,7 +98,7 @@ export default function Home() {
           </p>
           <Link
             href="/tienda"
-            className="mt-8 inline-block rounded-full bg-lime px-8 py-3 font-display text-sm font-bold text-ink transition hover:bg-violet-soft"
+            className="mt-8 inline-block rounded-full bg-lime px-8 py-3 font-display text-sm font-bold text-ink-dark transition hover:bg-violet-soft"
           >
             Descubrí la colección
           </Link>

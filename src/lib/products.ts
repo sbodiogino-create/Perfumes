@@ -1,59 +1,53 @@
+import bulkData from "./data/bulk-products.json";
+
 export type Gender = "Unisex" | "Masculino" | "Femenino";
-export type Category = "Árabes" | "Diseñador";
+export type Category = "Árabes" | "Diseñador" | "Nicho";
+export type UsageTag = "Días cálidos" | "Días fríos" | "Uso nocturno";
+export type StockStatus = "Inmediato" | "Por encargo";
 
 export type Product = {
   slug: string;
   name: string;
   brand: string;
   category: Category;
-  family: string;
+  /** Familia olfativa en lenguaje simple (solo productos con copy curado). */
+  family?: string;
   similarTo?: string;
   gender: Gender;
   tag?: "Viral" | "Tendencia";
   size: string;
-  price: number;
+  /** null = sin precio de lista, mostrar "Consultar". */
+  price: number | null;
+  stock: StockStatus;
+  usageTags: UsageTag[];
+  /** Notas preponderantes (ej. "Cítricos", "Vainilla", "Oud, Maderas y Cuero"). */
+  predominantNotes: string[];
   liquidColor: string;
   /** URL externa a una foto real del frasco (opcional). Si falta, se usa la ilustración SVG. */
   image?: string;
-  notes: {
+  /** Pirámide olfativa detallada (solo productos con copy curado). */
+  notes?: {
     salida: string[];
     corazon: string[];
     fondo: string[];
   };
-  description: string;
-  shortDescription: string;
+  description?: string;
+  shortDescription?: string;
 };
 
-// Selección a partir de "Estrategia de Precios - Perfumes": de ~558 productos
-// mayoristas disponibles, priorizando fragancias con buena rotación y bajo
-// riesgo de stock inmovilizado. Los originales de diseñador de alta gama
-// (Baccarat Rouge 540, Good Girl, Born in Roma) quedan afuera del
-// lanzamiento: inmovilizan mucho capital por unidad y conviene sumarlos en
-// una fase 2, cuando haya flujo de caja. Por eso hoy `category` es "Árabes"
-// en los 20 productos — la categoría "Diseñador" queda armada en el sitio
-// (tienda, filtros) para activarla apenas se sume el primer producto de esa
-// fase 2.
+// ---------------------------------------------------------------------------
+// Catálogo curado (20 productos con foto real, copy escrito a mano y pirámide
+// olfativa verificada contra Fragrantica). Es el mismo set de siempre — acá
+// se les agregaron `stock`, `usageTags` y `predominantNotes` para que
+// convivan con el catálogo masivo de más abajo bajo la misma navegación.
 //
-// `tag: "Viral"` se dejó solo en un puñado de productos (no en todos) para
-// que siga siendo una señal real y no un sello genérico. `tag: "Tendencia"`
-// se mantiene en los 3 productos originales.
-//
-// Las notas olfativas (`notes`) fueron verificadas cruzando Fragrantica con
-// al menos una fuente adicional (sitio oficial de marca o retailer grande)
-// para cada producto. Confianza alta salvo: Yara Candy (una sola fuente),
-// Ana Abiyedh Rouge (reviewers reportan un perfil más especiado/almendrado
-// que la pirámide "oficial") y Dubai Chocolate (nombre comercial de
-// "Pistachio Kunafa" de Anfar 1950). 9pm Black fue confirmado contra el
-// frasco físico por el dueño del negocio.
-//
-// `image` apunta a fotos reales del frasco (public/productos/<slug>.png)
-// confirmadas contra el producto físico. Amber Oud Gold Edition se cargó en
-// 120ml/$120.500 (en vez de 60ml/$89.000) porque esa es la presentación de
-// la que se consiguió foto — se prefirió ajustar el dato real del producto
-// antes que editar la imagen para que diga otra cosa. Los productos sin
-// `image` todavía usan la ilustración SVG (ver IMAGENES.md para el estado
-// de cada uno).
-export const products: Product[] = [
+// 13 de los 20 aparecieron también en "Catalogo_Perfumes_Stock_y_Por_Encargo"
+// (el Excel de diciembre 2026) y de ahí salió su uso recomendado/notas real;
+// los otros 7 (Yara, Yara Candy, Bade'e Al Oud For Glory, Mayar, Khamrah
+// Dukhan, Eclaire Pistache, Fakhar Woman Rose) no estaban en ese archivo —
+// se les asignó uso/notas a partir de su propia pirámide olfativa ya
+// verificada, con el mismo criterio que usa la guía del Excel.
+const curatedProducts: Product[] = [
   {
     slug: "khamrah",
     image: "/productos/khamrah.png",
@@ -65,6 +59,9 @@ export const products: Product[] = [
     tag: "Viral",
     size: "100ml",
     price: 51000,
+    stock: "Por encargo",
+    usageTags: ["Uso nocturno"],
+    predominantNotes: ["Dulces"],
     liquidColor: "#E8A33D",
     notes: {
       salida: ["Canela", "Nuez moscada", "Bergamota"],
@@ -86,6 +83,9 @@ export const products: Product[] = [
     tag: "Viral",
     size: "100ml",
     price: 54000,
+    stock: "Inmediato",
+    usageTags: ["Días cálidos"],
+    predominantNotes: ["Frutales", "Vainilla"],
     liquidColor: "#FF6FB0",
     notes: {
       salida: ["Orquídea", "Heliotropo", "Mandarina"],
@@ -106,6 +106,9 @@ export const products: Product[] = [
     gender: "Femenino",
     size: "100ml",
     price: 49500,
+    stock: "Inmediato",
+    usageTags: ["Uso nocturno"],
+    predominantNotes: ["Dulces"],
     liquidColor: "#FF3DAE",
     notes: {
       salida: ["Grosella negra", "Mandarina verde"],
@@ -126,6 +129,9 @@ export const products: Product[] = [
     gender: "Unisex",
     size: "100ml",
     price: 54000,
+    stock: "Inmediato",
+    usageTags: ["Días fríos", "Uso nocturno"],
+    predominantNotes: ["Dulces", "Vainilla"],
     liquidColor: "#A9713F",
     notes: {
       salida: ["Canela", "Cardamomo", "Jengibre"],
@@ -148,6 +154,9 @@ export const products: Product[] = [
     tag: "Viral",
     size: "60ml",
     price: 43500,
+    stock: "Por encargo",
+    usageTags: ["Uso nocturno"],
+    predominantNotes: ["Frutal Dulce"],
     liquidColor: "#E0483D",
     notes: {
       salida: ["Pera nashi", "Kumquat", "Bergamota"],
@@ -168,6 +177,9 @@ export const products: Product[] = [
     gender: "Unisex",
     size: "100ml",
     price: 51000,
+    stock: "Inmediato",
+    usageTags: ["Días fríos"],
+    predominantNotes: ["Oud, Maderas y Cuero"],
     liquidColor: "#9C6B3E",
     notes: {
       salida: ["Azafrán", "Nuez moscada", "Lavanda"],
@@ -188,6 +200,9 @@ export const products: Product[] = [
     gender: "Femenino",
     size: "100ml",
     price: 55500,
+    stock: "Inmediato",
+    usageTags: ["Días cálidos"],
+    predominantNotes: ["Frutales"],
     liquidColor: "#FF7AC6",
     notes: {
       salida: ["Lichi", "Frambuesa", "Hoja de violeta"],
@@ -209,6 +224,9 @@ export const products: Product[] = [
     tag: "Tendencia",
     size: "100ml",
     price: 60000,
+    stock: "Inmediato",
+    usageTags: ["Días fríos", "Uso nocturno"],
+    predominantNotes: ["Ámbar y Oud"],
     liquidColor: "#7A6152",
     notes: {
       salida: ["Especias", "Pimienta de Jamaica", "Mandarina"],
@@ -229,6 +247,9 @@ export const products: Product[] = [
     gender: "Masculino",
     size: "100ml",
     price: 60000,
+    stock: "Inmediato",
+    usageTags: ["Días cálidos"],
+    predominantNotes: ["Marinos"],
     liquidColor: "#3DC7FF",
     notes: {
       salida: ["Bergamota", "Manzana", "Canela", "Limón"],
@@ -250,6 +271,9 @@ export const products: Product[] = [
     tag: "Viral",
     size: "100ml",
     price: 65000,
+    stock: "Inmediato",
+    usageTags: ["Uso nocturno"],
+    predominantNotes: ["Especias y Tabaco"],
     liquidColor: "#6B6B76",
     notes: {
       salida: ["Pimienta negra", "Tabaco", "Piña"],
@@ -270,6 +294,9 @@ export const products: Product[] = [
     gender: "Masculino",
     size: "100ml",
     price: 72500,
+    stock: "Inmediato",
+    usageTags: ["Uso nocturno"],
+    predominantNotes: ["Especias y Tabaco"],
     liquidColor: "#C97A2E",
     notes: {
       salida: ["Pimienta rosa", "Lavanda", "Ciruela mirabel"],
@@ -290,6 +317,9 @@ export const products: Product[] = [
     gender: "Femenino",
     size: "100ml",
     price: 65000,
+    stock: "Inmediato",
+    usageTags: ["Días fríos", "Uso nocturno"],
+    predominantNotes: ["Dulces", "Vainilla"],
     liquidColor: "#E8C36B",
     notes: {
       salida: ["Caramelo", "Leche", "Azúcar"],
@@ -311,6 +341,9 @@ export const products: Product[] = [
     tag: "Tendencia",
     size: "100ml",
     price: 72500,
+    stock: "Inmediato",
+    usageTags: ["Uso nocturno"],
+    predominantNotes: ["Dulces"],
     liquidColor: "#8FBF4D",
     notes: {
       salida: ["Pistacho", "Pistacho tostado"],
@@ -332,6 +365,9 @@ export const products: Product[] = [
     gender: "Femenino",
     size: "100ml",
     price: 77000,
+    stock: "Inmediato",
+    usageTags: ["Días cálidos"],
+    predominantNotes: ["Frutales"],
     liquidColor: "#E85D9E",
     notes: {
       salida: ["Frutas", "Lirio", "Granada"],
@@ -354,6 +390,9 @@ export const products: Product[] = [
     tag: "Viral",
     size: "105ml",
     price: 77000,
+    stock: "Inmediato",
+    usageTags: ["Días cálidos"],
+    predominantNotes: ["Frutales"],
     liquidColor: "#3D5175",
     notes: {
       salida: ["Limón", "Piña", "Bergamota", "Grosella negra"],
@@ -375,6 +414,9 @@ export const products: Product[] = [
     gender: "Masculino",
     size: "100ml",
     price: 72500,
+    stock: "Inmediato",
+    usageTags: ["Uso nocturno"],
+    predominantNotes: ["Vainilla"],
     liquidColor: "#6B4B8A",
     notes: {
       salida: ["Bergamota", "Lavandín", "Canela", "Manzana"],
@@ -395,6 +437,9 @@ export const products: Product[] = [
     gender: "Unisex",
     size: "100ml",
     price: 45000,
+    stock: "Por encargo",
+    usageTags: ["Días fríos", "Uso nocturno"],
+    predominantNotes: ["Vainilla"],
     liquidColor: "#B26BFF",
     notes: {
       salida: ["Coñac"],
@@ -416,6 +461,9 @@ export const products: Product[] = [
     gender: "Unisex",
     size: "120ml",
     price: 120500,
+    stock: "Inmediato",
+    usageTags: ["Días cálidos", "Días fríos"],
+    predominantNotes: ["Verdes", "Ámbar"],
     liquidColor: "#D4A93D",
     notes: {
       salida: ["Bergamota", "Notas verdes"],
@@ -437,6 +485,9 @@ export const products: Product[] = [
     tag: "Tendencia",
     size: "100ml",
     price: 78500,
+    stock: "Por encargo",
+    usageTags: ["Uso nocturno"],
+    predominantNotes: ["Dulces"],
     liquidColor: "#8A5A38",
     notes: {
       salida: ["Pistacho", "Kunafa", "Frutos secos", "Caramelo"],
@@ -458,6 +509,9 @@ export const products: Product[] = [
     tag: "Viral",
     size: "100ml",
     price: 146500,
+    stock: "Inmediato",
+    usageTags: ["Días cálidos", "Uso nocturno"],
+    predominantNotes: ["Frutal Dulce", "Frutales"],
     liquidColor: "#C9A227",
     notes: {
       salida: ["Naranja", "Bergamota", "Limón"],
@@ -470,6 +524,82 @@ export const products: Product[] = [
   },
 ];
 
+// ---------------------------------------------------------------------------
+// Catálogo ampliado: generado a partir de "Catalogo_Perfumes_Stock_y_Por_
+// Encargo.xlsx" (diciembre 2026). El archivo trae una lista de precios en
+// USD por marca y, por separado, una guía de referencia que agrupa ejemplos
+// de productos por uso recomendado (días cálidos / días fríos / uso
+// nocturno) y familia olfativa — se cruzaron ambas automáticamente por
+// nombre para asignarle a cada producto su uso y notas preponderantes.
+//
+// - Precio: costo en USD × margen por escalón (32%/38%/42%/48% según costo,
+//   mismo criterio que la estrategia de precios original) × dólar blue de
+//   referencia $1.675 (10/dic/2026). Si en el Excel decía "Consultar" o no
+//   tenía costo, el precio queda en `null` y el sitio muestra "Consultar".
+// - Categoría: "Árabes" para todo lo que estaba en esa sección del Excel;
+//   dentro de "Diseñador y Nicho" se separó por marca a criterio propio
+//   (Dior, Armani, YSL, Valentino, etc. → Diseñador; Montale, Xerjoff,
+//   Initio, Mancera, Tom Ford, Parfums de Marly, Dumont Paris → Nicho) —
+//   vale la pena que lo revisen si alguna marca no quedó donde esperaban.
+// - `stock`: "Inmediato" (pestaña STOCK INMEDIATO del Excel) o "Por encargo"
+//   (pestaña POR ENCARGO) — se muestra como badge en el sitio.
+// - 16 de los 408 productos del Excel no matchearon ningún ejemplo de la
+//   guía y quedaron sin `usageTags`/`predominantNotes` (quedan igual en el
+//   catálogo, solo sin esos filtros).
+// - No tienen foto real ni descripción propia todavía — usan la ilustración
+//   SVG y una descripción corta generada a partir de sus notas.
+type BulkEntry = {
+  slug: string;
+  name: string;
+  brand: string;
+  category: string;
+  price: number | null;
+  consultar: boolean;
+  stock: string;
+  size: string;
+  gender: string;
+  usageTags: string[];
+  notes: string[];
+};
+
+const LIQUID_PALETTE = [
+  "#E8A33D", "#FF6FB0", "#A9713F", "#E0483D", "#9C6B3E", "#FF7AC6",
+  "#7A6152", "#3DC7FF", "#6B6B76", "#C97A2E", "#E8C36B", "#8FBF4D",
+  "#E85D9E", "#3D5175", "#6B4B8A", "#B26BFF", "#D4A93D", "#8A5A38",
+  "#C9A227", "#C1663E", "#B5563A", "#D98A2E",
+];
+
+function hashString(s: string): number {
+  let h = 0;
+  for (let i = 0; i < s.length; i++) {
+    h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  }
+  return h;
+}
+
+function buildShortDescription(notes: string[], usageTags: string[]): string {
+  const notesText = notes.length ? notes.join(", ") : "Perfil olfativo variado";
+  const usageText = usageTags.length ? ` · Recomendado para ${usageTags.join(" y ").toLowerCase()}` : "";
+  return `${notesText}${usageText}.`;
+}
+
+const bulkProducts: Product[] = (bulkData as BulkEntry[]).map((p) => ({
+  slug: p.slug,
+  name: p.name,
+  brand: p.brand,
+  category: p.category as Category,
+  gender: p.gender as Gender,
+  size: p.size,
+  price: p.price,
+  stock: p.stock as StockStatus,
+  usageTags: p.usageTags as UsageTag[],
+  predominantNotes: p.notes,
+  liquidColor: LIQUID_PALETTE[hashString(p.slug) % LIQUID_PALETTE.length],
+  shortDescription: buildShortDescription(p.notes, p.usageTags),
+}));
+
+export const products: Product[] = [...curatedProducts, ...bulkProducts];
+
 export function getProductBySlug(slug: string): Product | undefined {
   return products.find((product) => product.slug === slug);
 }
@@ -478,7 +608,8 @@ export function getBrands(): string[] {
   return Array.from(new Set(products.map((p) => p.brand))).sort();
 }
 
-export const categories: Category[] = ["Árabes", "Diseñador"];
+export const categories: Category[] = ["Árabes", "Diseñador", "Nicho"];
+export const usageTagOptions: UsageTag[] = ["Días cálidos", "Días fríos", "Uso nocturno"];
 
 export function getBrandsByCategory(category: Category): string[] {
   return Array.from(
@@ -486,7 +617,8 @@ export function getBrandsByCategory(category: Category): string[] {
   ).sort();
 }
 
-export function formatPrice(value: number): string {
+export function formatPrice(value: number | null): string {
+  if (value === null) return "Consultar";
   return new Intl.NumberFormat("es-AR", {
     style: "currency",
     currency: "ARS",

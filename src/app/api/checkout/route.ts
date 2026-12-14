@@ -25,7 +25,9 @@ export async function POST(request: NextRequest) {
   const items = requestedItems
     .map(({ slug, quantity }) => {
       const product = getProductBySlug(slug);
-      if (!product || !Number.isInteger(quantity) || quantity < 1) return null;
+      if (!product || product.price === null || !Number.isInteger(quantity) || quantity < 1) {
+        return null;
+      }
       return {
         id: product.slug,
         title: `PULSO — ${product.name} (${product.size})`,

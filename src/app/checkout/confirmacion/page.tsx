@@ -35,7 +35,7 @@ export default function ConfirmacionPage() {
     return (
       <div className="mx-auto max-w-3xl px-5 py-24 text-center">
         <h1 className="font-display text-3xl font-bold">No encontramos ningún pedido</h1>
-        <Link href="/tienda" className="mt-8 inline-block rounded-full bg-lime px-7 py-3 font-display text-sm font-bold text-ink">
+        <Link href="/tienda" className="mt-8 inline-block rounded-full bg-lime px-7 py-3 font-display text-sm font-bold text-ink-dark">
           Ir a la tienda
         </Link>
       </div>
@@ -44,7 +44,7 @@ export default function ConfirmacionPage() {
 
   return (
     <div className="mx-auto max-w-2xl px-5 py-20 text-center">
-      <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-lime text-2xl font-bold text-ink">
+      <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-lime text-2xl font-bold text-ink-dark">
         ✓
       </div>
       <h1 className="mt-6 font-display text-3xl font-bold">¡Pedido confirmado!</h1>
@@ -72,7 +72,7 @@ export default function ConfirmacionPage() {
 
       <Link
         href="/tienda"
-        className="mt-8 inline-block rounded-full bg-lime px-7 py-3 font-display text-sm font-bold text-ink transition hover:bg-violet-soft"
+        className="mt-8 inline-block rounded-full bg-lime px-7 py-3 font-display text-sm font-bold text-ink-dark transition hover:bg-violet-soft"
       >
         Seguir comprando
       </Link>

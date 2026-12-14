@@ -57,7 +57,7 @@ export default function ContactForm() {
       </div>
       <button
         type="submit"
-        className="rounded-full bg-lime px-7 py-3 font-display text-sm font-bold text-ink transition hover:bg-violet-soft"
+        className="rounded-full bg-lime px-7 py-3 font-display text-sm font-bold text-ink-dark transition hover:bg-violet-soft"
       >
         Enviar mensaje
       </button>

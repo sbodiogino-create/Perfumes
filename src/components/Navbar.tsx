@@ -54,7 +54,7 @@ export default function Navbar() {
           >
             Carrito
             {count > 0 && (
-              <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-lime px-1 text-xs font-bold text-ink">
+              <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-lime px-1 text-xs font-bold text-ink-dark">
                 {count}
               </span>
             )}

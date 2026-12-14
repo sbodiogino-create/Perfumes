@@ -146,7 +146,7 @@ export default function CheckoutPage() {
             {rows.map(({ item, product }) => (
               <div key={item.slug} className="flex justify-between text-sm text-bone-dim">
                 <span>{product!.name} × {item.quantity}</span>
-                <span>{formatPrice(product!.price * item.quantity)}</span>
+                <span>{formatPrice((product!.price ?? 0) * item.quantity)}</span>
               </div>
             ))}
           </div>
@@ -165,7 +165,7 @@ export default function CheckoutPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="mt-6 w-full rounded-full bg-lime px-6 py-3 font-display text-sm font-bold text-ink transition hover:bg-violet-soft disabled:opacity-60"
+            className="mt-6 w-full rounded-full bg-lime px-6 py-3 font-display text-sm font-bold text-ink-dark transition hover:bg-violet-soft disabled:opacity-60"
           >
             {submitting ? "Procesando..." : "Confirmar pedido"}
           </button>

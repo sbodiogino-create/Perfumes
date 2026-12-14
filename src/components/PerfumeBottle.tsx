@@ -43,16 +43,16 @@ export default function PerfumeBottle({
       <defs>
         <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor={liquidColor} stopOpacity="0.95" />
-          <stop offset="100%" stopColor="#0b0b0f" stopOpacity="0.85" />
+          <stop offset="100%" stopColor="#2b2014" stopOpacity="0.85" />
         </linearGradient>
       </defs>
 
       {/* cap */}
-      <rect x="80" y="10" width="40" height="34" rx="4" fill="#d4ff3d" />
-      <rect x="88" y="40" width="24" height="18" fill="#8a8a93" />
+      <rect x="80" y="10" width="40" height="34" rx="4" fill="#b8791a" />
+      <rect x="88" y="40" width="24" height="18" fill="#9c8564" />
 
       {/* neck */}
-      <rect x="90" y="56" width="20" height="20" fill="#1a1a22" stroke="#2b2b34" />
+      <rect x="90" y="56" width="20" height="20" fill="#3a2d1c" stroke="#5a442a" />
 
       {/* body */}
       <rect
@@ -61,8 +61,8 @@ export default function PerfumeBottle({
         width="120"
         height="220"
         rx="18"
-        fill="#151519"
-        stroke="#2b2b34"
+        fill="#3a2d1c"
+        stroke="#5a442a"
         strokeWidth="2"
       />
 
@@ -77,14 +77,14 @@ export default function PerfumeBottle({
       />
 
       {/* label */}
-      <rect x="52" y="150" width="96" height="50" rx="4" fill="#0b0b0f" opacity="0.55" />
+      <rect x="52" y="150" width="96" height="50" rx="4" fill="#2b2014" opacity="0.65" />
       <text
         x="100"
         y={lines.length > 1 ? 170 : 180}
         textAnchor="middle"
         fontSize={fontSize}
         fontWeight="700"
-        fill="#f4f2ec"
+        fill="#fbf3e6"
         fontFamily="var(--font-space-grotesk), sans-serif"
         letterSpacing="0.5"
       >
@@ -96,7 +96,7 @@ export default function PerfumeBottle({
       </text>
 
       {/* highlight */}
-      <rect x="48" y="86" width="10" height="200" rx="5" fill="#ffffff" opacity="0.06" />
+      <rect x="48" y="86" width="10" height="200" rx="5" fill="#ffffff" opacity="0.1" />
     </svg>
   );
 }

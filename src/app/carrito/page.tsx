@@ -25,7 +25,7 @@ export default function CarritoPage() {
         <p className="mt-3 text-bone-dim">Todavía no agregaste ninguna fragancia.</p>
         <Link
           href="/tienda"
-          className="mt-8 inline-block rounded-full bg-lime px-7 py-3 font-display text-sm font-bold text-ink transition hover:bg-violet-soft"
+          className="mt-8 inline-block rounded-full bg-lime px-7 py-3 font-display text-sm font-bold text-ink-dark transition hover:bg-violet-soft"
         >
           Ir a la tienda
         </Link>
@@ -99,7 +99,7 @@ export default function CarritoPage() {
           </div>
           <Link
             href="/checkout"
-            className="mt-6 block rounded-full bg-lime px-6 py-3 text-center font-display text-sm font-bold text-ink transition hover:bg-violet-soft"
+            className="mt-6 block rounded-full bg-lime px-6 py-3 text-center font-display text-sm font-bold text-ink-dark transition hover:bg-violet-soft"
           >
             Finalizar compra
           </Link>

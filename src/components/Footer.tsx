@@ -8,7 +8,7 @@ export default function Footer() {
           <p className="font-display text-xl font-bold">PULSO</p>
           <p className="mt-2 text-sm text-muted">Sentí tu pulso.</p>
           <p className="mt-4 text-xs text-muted">
-            Perfumes árabes y de diseñador a los mejores precios. Argentina.
+            Perfumes árabes, de diseñador y de nicho a los mejores precios. Argentina.
           </p>
         </div>
 
@@ -17,7 +17,7 @@ export default function Footer() {
           <ul className="mt-3 space-y-2 text-sm text-muted">
             <li><Link href="/tienda?cat=Árabes" className="hover:text-lime">Árabes</Link></li>
             <li><Link href="/tienda?cat=Diseñador" className="hover:text-lime">Diseñador</Link></li>
-            <li><Link href="/tienda?tag=Viral" className="hover:text-lime">🔥 Destacados</Link></li>
+            <li><Link href="/tienda?cat=Nicho" className="hover:text-lime">Nicho</Link></li>
           </ul>
         </div>
 

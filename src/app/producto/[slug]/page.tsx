@@ -44,18 +44,22 @@ export default async function ProductPage({ params }: { params: Params }) {
 
         <div>
           {product.tag && (
-            <span className="mb-3 inline-block rounded-full bg-lime px-3 py-1 text-xs font-bold text-ink">
+            <span className="mb-3 inline-block rounded-full bg-lime px-3 py-1 text-xs font-bold text-ink-dark">
               {product.tag === "Viral" ? "🔥" : "📈 Tendencia"}
             </span>
           )}
           <p className="text-sm uppercase tracking-wide text-muted">
-            {product.brand} · {product.family}
+            {product.brand}
+            {product.family ? ` · ${product.family}` : ""}
           </p>
           <h1 className="font-display text-4xl font-bold">{product.name}</h1>
           {product.similarTo && (
             <p className="mt-1 text-sm font-medium text-violet-soft">{product.similarTo}</p>
           )}
-          <p className="mt-4 text-bone-dim">{product.description}</p>
+          <p className="mt-2 inline-block rounded-full border border-line px-3 py-1 text-xs font-semibold uppercase tracking-wide text-muted">
+            {product.stock === "Inmediato" ? "Stock inmediato" : "Por encargo"}
+          </p>
+          <p className="mt-4 text-bone-dim">{product.description ?? product.shortDescription}</p>
 
           <div className="mt-6 flex items-baseline gap-3">
             <span className="font-display text-3xl font-bold text-lime">
@@ -67,23 +71,49 @@ export default async function ProductPage({ params }: { params: Params }) {
           </div>
 
           <div className="mt-6">
-            <AddToCartButton slug={product.slug} />
+            <AddToCartButton slug={product.slug} consultable={product.price === null} />
           </div>
 
-          <div className="mt-10 grid gap-4 border-t border-line pt-8 sm:grid-cols-3">
-            <div>
-              <p className="text-xs font-semibold uppercase text-muted">Salida</p>
-              <p className="mt-1 text-sm text-bone-dim">{product.notes.salida.join(", ")}</p>
+          {product.usageTags.length > 0 && (
+            <div className="mt-8 border-t border-line pt-6">
+              <p className="text-xs font-semibold uppercase text-muted">Uso recomendado</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {product.usageTags.map((u) => (
+                  <span key={u} className="rounded-full bg-ink-soft px-3 py-1 text-xs text-bone-dim">
+                    {u}
+                  </span>
+                ))}
+              </div>
             </div>
-            <div>
-              <p className="text-xs font-semibold uppercase text-muted">Corazón</p>
-              <p className="mt-1 text-sm text-bone-dim">{product.notes.corazon.join(", ")}</p>
+          )}
+
+          {product.notes ? (
+            <div className="mt-6 grid gap-4 border-t border-line pt-6 sm:grid-cols-3">
+              <div>
+                <p className="text-xs font-semibold uppercase text-muted">Salida</p>
+                <p className="mt-1 text-sm text-bone-dim">{product.notes.salida.join(", ")}</p>
+              </div>
+              <div>
+                <p className="text-xs font-semibold uppercase text-muted">Corazón</p>
+                <p className="mt-1 text-sm text-bone-dim">{product.notes.corazon.join(", ")}</p>
+              </div>
+              <div>
+                <p className="text-xs font-semibold uppercase text-muted">Fondo</p>
+                <p className="mt-1 text-sm text-bone-dim">{product.notes.fondo.join(", ")}</p>
+              </div>
             </div>
-            <div>
-              <p className="text-xs font-semibold uppercase text-muted">Fondo</p>
-              <p className="mt-1 text-sm text-bone-dim">{product.notes.fondo.join(", ")}</p>
+          ) : product.predominantNotes.length > 0 ? (
+            <div className="mt-6 border-t border-line pt-6">
+              <p className="text-xs font-semibold uppercase text-muted">Notas preponderantes</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {product.predominantNotes.map((n) => (
+                  <span key={n} className="rounded-full bg-ink-soft px-3 py-1 text-xs text-bone-dim">
+                    {n}
+                  </span>
+                ))}
+              </div>
             </div>
-          </div>
+          ) : null}
         </div>
       </div>
 
