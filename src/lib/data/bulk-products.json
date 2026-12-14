@@ -764,8 +764,13 @@
     "stock": "Inmediato",
     "size": "100ml",
     "gender": "Unisex",
-    "usageTags": [],
-    "notes": []
+    "usageTags": [
+      "Uso nocturno"
+    ],
+    "notes": [
+      "Dulces",
+      "Especias y Tabaco"
+    ]
   },
   {
     "slug": "maison-alhambra-jorge-di-profumo",
@@ -1393,8 +1398,14 @@
     "stock": "Inmediato",
     "size": "100ml",
     "gender": "Unisex",
-    "usageTags": [],
-    "notes": []
+    "usageTags": [
+      "Días fríos",
+      "Uso nocturno"
+    ],
+    "notes": [
+      "Dulces",
+      "Especias y Tabaco"
+    ]
   },
   {
     "slug": "riiffs-season-rise",
@@ -1442,8 +1453,14 @@
     "stock": "Inmediato",
     "size": "100ml",
     "gender": "Unisex",
-    "usageTags": [],
-    "notes": []
+    "usageTags": [
+      "Uso nocturno",
+      "Días fríos"
+    ],
+    "notes": [
+      "Especias y Tabaco",
+      "Dulces"
+    ]
   },
   {
     "slug": "valentino-uomo-born-in-roma-intense",
@@ -1474,8 +1491,14 @@
     "stock": "Inmediato",
     "size": "100ml",
     "gender": "Unisex",
-    "usageTags": [],
-    "notes": []
+    "usageTags": [
+      "Uso nocturno",
+      "Días fríos"
+    ],
+    "notes": [
+      "Especias y Tabaco",
+      "Oud, Maderas y Cuero"
+    ]
   },
   {
     "slug": "montale-arabians-tonka",
@@ -1650,8 +1673,13 @@
     "stock": "Por encargo",
     "size": "100ml",
     "gender": "Unisex",
-    "usageTags": [],
-    "notes": []
+    "usageTags": [
+      "Días cálidos"
+    ],
+    "notes": [
+      "Cítricos",
+      "Ámbar"
+    ]
   },
   {
     "slug": "lattafa-lail-maleky",
@@ -1717,8 +1745,13 @@
     "stock": "Por encargo",
     "size": "100ml",
     "gender": "Unisex",
-    "usageTags": [],
-    "notes": [],
+    "usageTags": [
+      "Uso nocturno",
+      "Días fríos"
+    ],
+    "notes": [
+      "Ámbar y Oud"
+    ],
     "image": "/productos-bulk/lattafa-lataffa-musamam.jpg"
   },
   {
@@ -2555,8 +2588,13 @@
     "stock": "Por encargo",
     "size": "100ml",
     "gender": "Unisex",
-    "usageTags": [],
-    "notes": [],
+    "usageTags": [
+      "Uso nocturno"
+    ],
+    "notes": [
+      "Ámbar y Oud",
+      "Dulces"
+    ],
     "image": "/productos-bulk/lattafa-mashrabya.jpg"
   },
   {
@@ -3324,8 +3362,14 @@
     "stock": "Por encargo",
     "size": "80ml",
     "gender": "Unisex",
-    "usageTags": [],
-    "notes": []
+    "usageTags": [
+      "Uso nocturno",
+      "Días fríos"
+    ],
+    "notes": [
+      "Especias y Tabaco",
+      "Vainilla"
+    ]
   },
   {
     "slug": "maison-alhambra-smoky-touch-tuscan-leather",
@@ -3696,8 +3740,13 @@
     "stock": "Por encargo",
     "size": "100ml",
     "gender": "Masculino",
-    "usageTags": [],
-    "notes": []
+    "usageTags": [
+      "Días cálidos"
+    ],
+    "notes": [
+      "Cítricos",
+      "Marinos"
+    ]
   },
   {
     "slug": "maison-alhambra-philos-opus-noir",
@@ -4309,8 +4358,12 @@
     "stock": "Por encargo",
     "size": "100ml",
     "gender": "Unisex",
-    "usageTags": [],
-    "notes": [],
+    "usageTags": [
+      "Días cálidos"
+    ],
+    "notes": [
+      "Marinos"
+    ],
     "image": "/productos-bulk/rasasi-hawas-viper.jpg"
   },
   {
@@ -4818,8 +4871,13 @@
     "stock": "Por encargo",
     "size": "100ml",
     "gender": "Unisex",
-    "usageTags": [],
-    "notes": [],
+    "usageTags": [
+      "Días cálidos"
+    ],
+    "notes": [
+      "Cítricos",
+      "Verdes"
+    ],
     "image": "/productos-bulk/emper-phanton-my-hero.jpg"
   },
   {
@@ -5585,8 +5643,12 @@
     "stock": "Por encargo",
     "size": "100ml",
     "gender": "Masculino",
-    "usageTags": [],
-    "notes": []
+    "usageTags": [
+      "Uso nocturno"
+    ],
+    "notes": [
+      "Ámbar y Oud"
+    ]
   },
   {
     "slug": "al-wataniah-andalus-castilla",
@@ -6738,8 +6800,14 @@
     "stock": "Por encargo",
     "size": "100ml",
     "gender": "Masculino",
-    "usageTags": [],
-    "notes": [],
+    "usageTags": [
+      "Días fríos",
+      "Uso nocturno"
+    ],
+    "notes": [
+      "Ámbar",
+      "Especias y Tabaco"
+    ],
     "image": "/productos-bulk/dolce-gabbana-gabbana-for-men.jpg"
   },
   {
@@ -6752,8 +6820,14 @@
     "stock": "Por encargo",
     "size": "200ml",
     "gender": "Masculino",
-    "usageTags": [],
-    "notes": [],
+    "usageTags": [
+      "Días fríos",
+      "Uso nocturno"
+    ],
+    "notes": [
+      "Ámbar",
+      "Especias y Tabaco"
+    ],
     "image": "/productos-bulk/dolce-gabbana-gabbana-for-men-2.jpg"
   },
   {
@@ -6766,8 +6840,13 @@
     "stock": "Por encargo",
     "size": "100ml",
     "gender": "Unisex",
-    "usageTags": [],
-    "notes": [],
+    "usageTags": [
+      "Días cálidos"
+    ],
+    "notes": [
+      "Cítricos",
+      "Marinos"
+    ],
     "image": "/productos-bulk/dolce-gabbana-gabbana-light-blue-masc.jpg"
   },
   {
@@ -6956,8 +7035,13 @@
     "stock": "Por encargo",
     "size": "100ml",
     "gender": "Unisex",
-    "usageTags": [],
-    "notes": [],
+    "usageTags": [
+      "Días cálidos"
+    ],
+    "notes": [
+      "Cítricos",
+      "Marinos"
+    ],
     "image": "/productos-bulk/azzaro-chrome.jpg"
   },
   {
