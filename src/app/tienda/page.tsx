@@ -71,6 +71,9 @@ export default async function TiendaPage({
     : [];
 
   const brandsInCategory = getBrandsByCategory(category);
+  const VISIBLE_BRANDS = 6;
+  const visibleBrands = brandsInCategory.slice(0, VISIBLE_BRANDS);
+  const extraBrands = brandsInCategory.slice(VISIBLE_BRANDS);
   const filtered = products.filter(
     (p) =>
       p.category === category &&
@@ -182,7 +185,7 @@ export default async function TiendaPage({
           </div>
 
           {/* NIVEL 3: marca + destacados, dentro de la categoría/uso elegidos */}
-          <div className="mb-4 flex flex-wrap gap-2">
+          <div className="mb-4 flex flex-wrap items-start gap-2">
             <a
               href={buildHref({ cat: category, uso, tag })}
               className={`rounded-full border px-3 py-1.5 text-xs font-medium transition ${
@@ -193,7 +196,7 @@ export default async function TiendaPage({
             >
               Todas las marcas
             </a>
-            {brandsInCategory.map((b) => (
+            {visibleBrands.map((b) => (
               <a
                 key={b}
                 href={buildHref({ cat: category, uso, tag, brand: b })}
@@ -206,6 +209,28 @@ export default async function TiendaPage({
                 {b}
               </a>
             ))}
+            {extraBrands.length > 0 && (
+              <details open={brand ? extraBrands.includes(brand) : undefined} className="inline-block">
+                <summary className="cursor-pointer list-none rounded-full border border-line px-3 py-1.5 text-xs font-medium text-muted transition hover:border-violet-soft hover:text-violet-soft">
+                  + {extraBrands.length} marcas más
+                </summary>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {extraBrands.map((b) => (
+                    <a
+                      key={b}
+                      href={buildHref({ cat: category, uso, tag, brand: b })}
+                      className={`rounded-full border px-3 py-1.5 text-xs font-medium transition ${
+                        brand === b
+                          ? "border-violet-soft text-violet-soft"
+                          : "border-line text-muted hover:border-violet-soft hover:text-violet-soft"
+                      }`}
+                    >
+                      {b}
+                    </a>
+                  ))}
+                </div>
+              </details>
+            )}
           </div>
 
           <div className="mb-8 flex flex-wrap gap-2">
