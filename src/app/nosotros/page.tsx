@@ -13,17 +13,17 @@ export default function NosotrosPage() {
           nombre — nosotros preferimos otro camino.
         </p>
         <p>
-          En PULSO vas a encontrar fragancias árabes y de diseñador con una
-          calidad que compite de igual a igual con las marcas más caras, a
-          precios pensados para poder usarlas todos los días, no solo para
-          una ocasión especial. Buscamos lo mejor de cada casa, lo probamos
-          nosotros mismos, y lo traemos al mejor precio posible.
+          En PULSO vas a encontrar fragancias árabes, de diseñador y de
+          nicho con una calidad que compite de igual a igual con las marcas
+          más caras, a precios pensados para poder usarlas todos los días,
+          no solo para una ocasión especial. Elegimos cada marca por su
+          calidad y su reputación, y la traemos al mejor precio posible.
         </p>
         <p>
-          No creemos en llenar la tienda de productos solo para que la lista
-          se vea más larga. Preferimos un catálogo más chico pero elegido con
-          cariño: cada fragancia que vendemos es una que nos gusta de verdad
-          y que sabemos que vale lo que cuesta.
+          Nos gusta armar un catálogo amplio para que tengas opciones de
+          verdad, pero nunca a costa de la calidad: cada fragancia que
+          sumamos pasa nuestro propio filtro, porque queremos que lo que
+          compres valga lo que cuesta.
         </p>
         <p>
           Nuestro objetivo es simple: que encuentres tu perfume ideal sin

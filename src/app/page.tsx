@@ -59,7 +59,7 @@ export default function Home() {
       <section className="border-b border-line bg-ink-soft">
         <div className="mx-auto grid max-w-6xl gap-6 px-5 py-10 sm:grid-cols-3">
           {[
-            { title: "Elegidos con cariño", desc: `Fragancias de ${brands.length} marcas, probadas por nosotros.` },
+            { title: "Elegidos con cariño", desc: `Fragancias de ${brands.length} marcas, elegidas por su calidad y reputación.` },
             { title: "Pago protegido", desc: "Tarjetas, transferencia y Mercado Pago." },
             { title: "Envíos a todo el país", desc: "Correo Argentino y Andreani." },
           ].map((item) => (
@@ -90,11 +90,11 @@ export default function Home() {
       <section className="border-t border-line bg-gradient-to-r from-violet/20 via-ink to-lime/10">
         <div className="mx-auto max-w-6xl px-5 py-16 text-center">
           <h2 className="font-display text-3xl font-bold md:text-4xl">
-            Probados, no adivinados.
+            Calidad antes que cantidad.
           </h2>
           <p className="mx-auto mt-4 max-w-lg text-bone-dim">
-            Cada fragancia del catálogo la probamos nosotros antes de sumarla.
-            Si no nos convence a nosotros, no llega a vos.
+            Elegimos cada marca y cada fragancia por su calidad y su
+            reputación. Si no nos convence a nosotros, no llega a vos.
           </p>
           <Link
             href="/tienda"
