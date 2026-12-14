@@ -560,6 +560,7 @@ type BulkEntry = {
   gender: string;
   usageTags: string[];
   notes: string[];
+  image?: string;
 };
 
 const LIQUID_PALETTE = [
@@ -596,6 +597,7 @@ const bulkProducts: Product[] = (bulkData as BulkEntry[]).map((p) => ({
   predominantNotes: p.notes,
   liquidColor: LIQUID_PALETTE[hashString(p.slug) % LIQUID_PALETTE.length],
   shortDescription: buildShortDescription(p.notes, p.usageTags),
+  image: p.image,
 }));
 
 export const products: Product[] = [...curatedProducts, ...bulkProducts];
