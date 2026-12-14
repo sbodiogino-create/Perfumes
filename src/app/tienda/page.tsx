@@ -21,6 +21,7 @@ type SearchParams = Promise<{
   tag?: string;
   brand?: string;
   page?: string;
+  q?: string;
 }>;
 
 function buildHref(params: {
@@ -40,6 +41,14 @@ function buildHref(params: {
   return qs ? `/tienda?${qs}` : "/tienda";
 }
 
+function normalizeSearch(s: string): string {
+  return s
+    .normalize("NFKD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .trim();
+}
+
 export default async function TiendaPage({
   searchParams,
 }: {
@@ -52,6 +61,14 @@ export default async function TiendaPage({
   const uso = usageTagOptions.includes(params.uso as UsageTag) ? (params.uso as UsageTag) : undefined;
   const { tag, brand } = params;
   const page = Math.max(1, Number(params.page) || 1);
+  const q = (params.q ?? "").trim();
+
+  const searchResults = q
+    ? products.filter((p) => {
+        const haystack = normalizeSearch(`${p.brand} ${p.name}`);
+        return haystack.includes(normalizeSearch(q));
+      })
+    : [];
 
   const brandsInCategory = getBrandsByCategory(category);
   const filtered = products.filter(
@@ -74,7 +91,39 @@ export default async function TiendaPage({
         </p>
       </div>
 
-      {/* NIVEL 1: categoría */}
+      <form action="/tienda" method="get" className="mb-8">
+        <input
+          type="search"
+          name="q"
+          defaultValue={q}
+          placeholder="Buscar por nombre o marca…"
+          className="w-full rounded-full border border-line bg-card px-5 py-3 text-sm outline-none transition focus:border-lime sm:max-w-md"
+        />
+      </form>
+
+      {q ? (
+        <>
+          <div className="mb-4 flex items-center justify-between">
+            <p className="text-xs text-muted">
+              {searchResults.length} resultado{searchResults.length === 1 ? "" : "s"} para &ldquo;{q}&rdquo;
+            </p>
+            <a href="/tienda" className="text-xs font-medium text-violet-soft hover:underline">
+              Volver a la tienda →
+            </a>
+          </div>
+          {searchResults.length === 0 ? (
+            <p className="text-muted">No encontramos nada con ese nombre.</p>
+          ) : (
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {searchResults.slice(0, 48).map((product) => (
+                <ProductCard key={product.slug} product={product} />
+              ))}
+            </div>
+          )}
+        </>
+      ) : (
+        <>
+          {/* NIVEL 1: categoría */}
       <div className="mb-6 flex gap-2 border-b border-line">
         {categories.map((c) => (
           <a
@@ -214,6 +263,8 @@ export default async function TiendaPage({
               )}
             </>
           )}
+        </>
+      )}
         </>
       )}
     </div>
