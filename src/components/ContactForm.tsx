@@ -1,24 +1,19 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { type FormEvent } from "react";
+
+const WHATSAPP_NUMBER = "5493464559293";
 
 export default function ContactForm() {
-  const [sent, setSent] = useState(false);
-
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setSent(true);
-  }
+    const form = event.currentTarget;
+    const name = (form.elements.namedItem("name") as HTMLInputElement).value;
+    const email = (form.elements.namedItem("email") as HTMLInputElement).value;
+    const message = (form.elements.namedItem("message") as HTMLTextAreaElement).value;
 
-  if (sent) {
-    return (
-      <div className="rounded-2xl border border-lime/40 bg-card p-8 text-center">
-        <p className="font-display text-xl font-bold text-lime">¡Gracias por escribirnos!</p>
-        <p className="mt-2 text-bone-dim">
-          Te respondemos a la brevedad. Si es urgente, escribinos por WhatsApp.
-        </p>
-      </div>
-    );
+    const text = `Hola, soy ${name} (${email}).\n\n${message}`;
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank");
   }
 
   return (
@@ -59,7 +54,7 @@ export default function ContactForm() {
         type="submit"
         className="rounded-full bg-lime px-7 py-3 font-display text-sm font-bold text-ink-dark transition hover:bg-violet-soft"
       >
-        Enviar mensaje
+        Enviar por WhatsApp
       </button>
     </form>
   );
