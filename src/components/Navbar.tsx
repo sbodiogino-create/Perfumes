@@ -27,7 +27,7 @@ export default function Navbar() {
           <svg width="28" height="16" viewBox="0 0 28 16" fill="none">
             <path
               d="M0 8H6L9 2L14 14L17 8H28"
-              stroke="#D4FF3D"
+              stroke="#b8791a"
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
